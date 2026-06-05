@@ -1,0 +1,45 @@
+﻿@model PortalConferencias.Models.Registro
+
+<h2>Registrar Asistente en Conferencia</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label>Conferencia</label>
+
+        <select asp-for="ConferenciaId"
+                asp-items="ViewBag.Conferencias"
+                class="form-control">
+
+            <option value="">Seleccione...</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Asistente</label>
+
+        <select asp-for="AsistenteId"
+                asp-items="ViewBag.Asistentes"
+                class="form-control">
+
+            <option value="">Seleccione...</option>
+
+        </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Registrar
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Regresar
+    </a>
+
+</form>

@@ -1,0 +1,39 @@
+﻿@model PortalConferencias.Models.Conferencia
+
+<h2>Nueva Conferencia</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />B
+    </div>
+
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input asp-for="Fecha" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Ubicación</label>
+        <input asp-for="Ubicacion" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripcion"
+                  class="form-control">
+        </textarea>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Guardar
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Regresar
+    </a>
+
+</form>

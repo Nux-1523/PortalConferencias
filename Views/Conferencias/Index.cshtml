@@ -1,0 +1,50 @@
+﻿@model IEnumerable<PortalConferencias.Models.Conferencia>
+
+<h2>Listado de Conferencias</h2>
+
+<a asp-action="Create"
+   class="btn btn-success mb-3">
+    Nueva Conferencia
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Ubicación</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ConferenciaId</td>
+                <td>@item.Nombre</td>
+                <td>@item.Fecha</td>
+                <td>@item.Ubicacion</td>
+                <td>@item.Descripcion</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.ConferenciaId"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.ConferenciaId"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
